@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Your Interests</title>
+    <link rel="stylesheet" href="/css/modern-style.css">
+    <link rel="icon" type="image/jpeg" href="/images/landingimage.jpg">
+    <style>
+        .genres { color:white; text-align:left; margin: 30px auto; max-width: 200px; font-size: 1.1rem; }
+        .genres label { display: block; margin-bottom: 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <section>
+        <form action="/user/preferences" method="post">
+            <h1>One last step...</h1>
+            <p>What do you love to read? This helps us find the perfect books for you.</p>
+            
+            <div class="genres">
+                <label><input type="checkbox" name="genres" value="fiction"> Fiction</label>
+                <label><input type="checkbox" name="genres" value="mystery"> Mystery & Thriller</label>
+                <label><input type="checkbox" name="genres" value="scifi"> Science Fiction</label>
+                <label><input type="checkbox" name="genres" value="romance"> Romance</label>
+                <label><input type="checkbox" name="genres" value="history"> History</label>
+                <label><input type="checkbox" name="genres" value="selfhelp"> Self-Help</label>
+            </div>
+
+            <button type="submit">Start Exploring</button>
+        </form>
+    </section>
+</body>
+</html>

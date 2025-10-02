@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - BES</title>
+    <link rel="icon" type="image/jpeg" href="/images/landingimage.jpg">
+    <!-- Sahi CSS file ko link karein -->
+    <link rel="stylesheet" href="/css/dashboard-style.css">
+    <!-- Lucide Icons ki script add karein -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Menu (Fixed) -->
+        <aside class="sidebar">
+            <a href="/dashboard" class="sidebar-logo">
+                <div class="logo-icon"><i data-lucide="book"></i></div>
+                <span>BES</span>
+            </a>
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i> <span>Dashboard</span>
+                </a>
+                <a href="/my-books" class="nav-item">
+                    <i data-lucide="library"></i> <span>My Books</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="history"></i> <span>My Activity</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="download"></i> <span>Downloaded</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="user"></i> <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i> <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/logout" class="nav-item">
+                    <i data-lucide="log-out"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 th:text="'Welcome, ' + ${userFirstName} + '!'">Welcome, User!</h1>
+                <div class="user-actions">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search books...">
+                    </div>
+                    <div class="notification-bell">
+                        <i data-lucide="bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="content-area">
+                <div class="content-header">
+                    <h2>Recently Added Books</h2>
+                    <a href="#" class="btn btn-primary"><i data-lucide="upload-cloud"></i> Upload a Book</a>
+                </div>
+                <div class="books-grid" th:if="${!books.isEmpty()}">
+                    <div class="book-card" th:each="book : ${books}">
+                        <img th:src="${book.imageUrl}" alt="Book Cover" class="book-cover">
+                        <div class="book-details">
+                            <h3 th:text="${book.title}">Book Title</h3>
+                            <p th:text="${book.author}">Author Name</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="placeholder" th:if="${books.isEmpty()}">
+                    <p>No books have been shared on the platform yet. Be the first to upload!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Page ke aakhir mein icons ko render karne ki script -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+

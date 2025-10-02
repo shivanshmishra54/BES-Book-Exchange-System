@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify OTP</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <section>
+    <form action="/req/verify-otp" method="post">
+      <h1>Verify Your Email</h1>
+      <p style="color: white; text-align: center;">An OTP has been sent to your email address.</p>
+      
+      <input type="hidden" id="email" name="email" th:value="${email}">
+        
+      <div class="inputbox">
+        <input type="text" id="otp" name="otp" required>
+        <label for="">Enter OTP</label>
+      </div>  
+      <button type="submit">Verify</button>
+      <div class="register">
+        <p><a href="#">Resend OTP?</a></p>
+      </div>
+    </form>
+  </section>
+</body>
+</html>

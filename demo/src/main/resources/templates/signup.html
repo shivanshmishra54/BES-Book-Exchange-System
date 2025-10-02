@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Join BES Community</title>
+    <link rel="stylesheet" href="/css/bes-style.css">
+    <link rel="icon" type="image/jpeg" href="/images/landingimage.jpg">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="card auth-card">
+            <div class="card-header">
+                <a href="/" class="header-logo" style="justify-content: center; margin-bottom: 1rem;">
+                    <div class="logo-icon"><i data-lucide="book"></i></div>
+                    <span class="logo-text">BES</span>
+                </a>
+                <h1 class="auth-title">Create your account</h1>
+            </div>
+            <div class="card-content">
+                <form id="signupForm" class="auth-form">
+                    <!-- Name Fields -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" id="firstName" name="firstName" class="form-input" placeholder="Your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Your last name" required>
+                        </div>
+                    </div>
+
+                    <!-- Username Field with Real-time Check -->
+                    <div class="form-group">
+                        <label for="username" class="form-label">Username</label>
+                        <div class="input-wrapper">
+                             <i data-lucide="at-sign" class="input-icon"></i>
+                            <input type="text" id="username" name="username" class="form-input input-with-icon" placeholder="Choose a unique username" required>
+                        </div>
+                        <p id="usernameStatus" class="username-status"></p>
+                    </div>
+
+                    <!-- Phone and Email -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phoneNumber" class="form-label">Phone Number</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input" placeholder="Your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="Your email address" required>
+                        </div>
+                    </div>
+                     <p id="otpSendStatus" style="color: var(--primary); text-align: center; display: none; margin: 5px 0; font-size: 0.875rem;"></p>
+
+                    <!-- OTP Section -->
+                    <div id="otpSection" class="form-group" style="display: none;">
+                        <label for="otp" class="form-label">Verification Code</label>
+                        <div class="input-wrapper" style="display: flex;">
+                            <input type="text" id="otp" class="form-input" placeholder="Enter OTP sent to your email">
+                            <button type="button" id="verifyOtpBtn" class="btn btn-primary" style="margin-left: 10px; white-space: nowrap;">Verify</button>
+                        </div>
+                        <p id="otpVerifyStatus" style="color: var(--chart-3); display: none; margin-top: 5px; font-size: 0.875rem;"></p>
+                    </div>
+
+                    <!-- Password Fields -->
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" name="password" class="form-input" placeholder="Create a strong password" required>
+                    </div>
+
+                    <button id="submitBtn" type="submit" class="btn btn-primary btn-full" disabled>Create Account</button>
+                </form>
+                 <div class="auth-link">
+                    <span>Already have an account? </span>
+                    <a href="/req/login" class="link-btn">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pura naya JavaScript logic
+        const emailInput = document.getElementById('email');
+        const usernameInput = document.getElementById('username');
+        const otpSection = document.getElementById('otpSection');
+        const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const otpSendStatus = document.getElementById('otpSendStatus');
+        const otpVerifyStatus = document.getElementById('otpVerifyStatus');
+        const usernameStatus = document.getElementById('usernameStatus');
+        const signupForm = document.getElementById('signupForm');
+        let usernameDebounceTimer;
+
+        // 1. Real-time Username Check
+        usernameInput.addEventListener('input', () => {
+            clearTimeout(usernameDebounceTimer);
+            const username = usernameInput.value;
+            if (username.length < 3) {
+                usernameStatus.textContent = '';
+                return;
+            }
+            usernameStatus.textContent = 'Checking...';
+            usernameStatus.style.color = 'var(--accent)';
+
+            usernameDebounceTimer = setTimeout(() => {
+                fetch(`/req/check-username?username=${username}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.available) {
+                            usernameStatus.textContent = 'Username is available!';
+                            usernameStatus.style.color = 'var(--chart-3)'; // Green
+                        } else {
+                            usernameStatus.textContent = 'Username is already taken.';
+                            usernameStatus.style.color = 'var(--destructive)'; // Red
+                        }
+                    });
+            }, 500);
+        });
+
+        // 2. Email se bahar aane par OTP bhejna
+        emailInput.addEventListener('blur', () => {
+            const email = emailInput.value;
+            if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !emailInput.readOnly) {
+                otpSendStatus.innerText = 'Sending OTP...';
+                otpSendStatus.style.display = 'block';
+
+                fetch('/req/send-otp', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ email: email })
+                })
+                .then(response => {
+                    if (response.ok) {
+                        otpSendStatus.innerText = 'OTP sent successfully to your email!';
+                        otpSection.style.display = 'block';
+                        emailInput.readOnly = true; // Email lock kar dein
+                    } else {
+                        return response.text().then(text => { throw new Error(text) });
+                    }
+                })
+                .catch(error => {
+                    otpSendStatus.innerText = 'Error: ' + error.message;
+                    otpSendStatus.style.color = 'var(--destructive)';
+                });
+            }
+        });
+
+        // 3. OTP Verify karna
+        verifyOtpBtn.addEventListener('click', () => {
+            const email = emailInput.value;
+            const otp = document.getElementById('otp').value;
+            if (!otp) {
+                alert('Please enter the OTP.');
+                return;
+            }
+            
+            fetch('/req/verify-otp', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: new URLSearchParams({ email: email, otp: otp })
+            })
+            .then(response => {
+                if (response.ok) {
+                    otpVerifyStatus.innerText = 'Email Verified!';
+                    otpVerifyStatus.style.display = 'block';
+                    otpSection.style.display = 'none';
+                    submitBtn.disabled = false; // "Create Account" button enable karein
+                } else {
+                     return response.text().then(text => alert('Verification Failed: ' + text));
+                }
+            })
+            .catch(error => alert('Error verifying OTP: ' + error.message));
+        });
+
+        // 4. Final Form Submit karna
+        signupForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            
+            const formData = new URLSearchParams({
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                username: usernameInput.value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                email: emailInput.value,
+                password: document.getElementById('password').value
+            });
+
+            fetch('/req/signup', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('Signup successful! Please login.');
+                    window.location.href = '/req/login';
+                } else {
+                    return response.text().then(text => { throw new Error(text) });
+                }
+            })
+            .catch(error => alert('Error during signup: ' + error.message));
+        });
+        
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+

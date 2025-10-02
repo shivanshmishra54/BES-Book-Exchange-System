@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Explore Books on BES</title>
+    <link rel="icon" type="image/jpeg" href="/images/landingimage.jpg">
+    <link rel="stylesheet" href="/css/bes-style.css"> <!-- Purani CSS ka use karenge -->
+    <link rel="stylesheet" href="/css/dashboard-style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Public Header -->
+    <header class="landing-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="header-logo">
+                    <div class="logo-icon"><i data-lucide="book"></i></div>
+                    <span class="logo-text">BES</span>
+                </a>
+                <div class="header-actions">
+                    <a href="/req/login" class="btn btn-ghost">Login</a>
+                    <a href="/req/signup" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 2rem; padding-bottom: 2rem;">
+        <h1 class="page-title">Explore Our Collection</h1>
+        <p class="page-subtitle">Discover books shared by the community. Login to open or download.</p>
+
+        <div class="books-grid">
+            <div class="card book-card" th:each="book : ${books}" th:attr="onclick=|showBookDetails('${book.title}', '${book.author}', 'A great book about building habits.')|">
+                <img th:src="${book.imageUrl}" alt="Book Cover" class="book-image"/>
+                <div class="book-info">
+                    <h3 class="book-title" th:text="${book.title}">Book Title</h3>
+                    <p class="book-author" th:text="${'by ' + book.author}">by Author Name</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Book Details -->
+    <div id="bookModal" class="modal-overlay">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button onclick="closeModal()" style="background:none; border:none; cursor:pointer;"><i data-lucide="x"></i></button>
+            </div>
+            <p id="modalAuthor"></p>
+            <p id="modalDesc"></p>
+            <div class="modal-actions">
+                <a href="/req/login?redirect=explore" class="btn btn-primary">Login to Open</a>
+                <a href="/req/login?redirect=explore" class="btn btn-outline">Login to Download</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const modal = document.getElementById('bookModal');
+
+        function showBookDetails(title, author, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalAuthor').innerText = 'by ' + author;
+            document.getElementById('modalDesc').innerText = desc;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Modal ke bahar click karne par use band karein
+        modal.addEventListener('click', closeModal);
+    </script>
+</body>
+</html>

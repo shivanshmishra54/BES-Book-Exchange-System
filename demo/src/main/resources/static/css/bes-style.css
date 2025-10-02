@@ -1,0 +1,322 @@
+/* Global Styles from global.css */
+:root {
+  --background: #ffffff;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #334155;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --accent: #fbbf24;
+  --accent-foreground: #1e293b;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: transparent;
+  --input-background: #f8fafc;
+  --ring: #2563eb;
+  --radius: 0.75rem;
+}
+
+/* Main Styles from main.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+}
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  opacity: 0.9;
+}
+.btn-outline {
+    border-color: var(--border);
+    color: var(--foreground);
+}
+.btn-outline:hover {
+    background-color: var(--muted);
+}
+.btn-ghost {
+    color: var(--foreground);
+}
+.btn-ghost:hover {
+    background-color: var(--muted);
+}
+.btn-full {
+    width: 100%;
+}
+
+/* Card Styles */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--card-foreground);
+  overflow: hidden;
+}
+.card-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.card-content {
+  padding: 1.5rem;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+.form-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--input-background);
+  color: var(--foreground);
+  font-size: 1rem;
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+.input-wrapper {
+    position: relative;
+}
+.input-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted-foreground);
+    width: 1rem;
+    height: 1rem;
+}
+.input-with-icon {
+    padding-left: 2.5rem;
+}
+
+/* Landing Page Specific */
+.landing-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(251, 191, 36, 0.05) 100%);
+}
+.landing-header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4rem;
+}
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+.logo-icon {
+    width: 2rem;
+    height: 2rem;
+    background-color: var(--primary);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-foreground);
+}
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.hero-section {
+    padding: 5rem 0;
+    text-align: center;
+}
+.hero-title {
+    font-size: 3.75rem;
+    font-weight: bold;
+    color: var(--foreground);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+.hero-description {
+    font-size: 1.25rem;
+    color: var(--muted-foreground);
+    margin-bottom: 2rem;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+.hero-image {
+    max-width: 64rem;
+    margin: 0 auto;
+}
+.hero-image-card {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+.hero-img {
+    width: 100%;
+    height: 24rem;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+/* Login/Register Page Specific */
+.auth-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(251, 191, 36, 0.05) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+.auth-content {
+    width: 100%;
+    max-width: 28rem;
+}
+.auth-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.auth-title {
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--foreground);
+}
+.auth-card {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+.link-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: inherit;
+}
+.back-to-home {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+/* Dashboard */
+.dashboard-container {
+    padding: 1.5rem;
+}
+.page-title {
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: var(--foreground);
+}
+.page-subtitle {
+    color: var(--muted-foreground);
+    margin-top: 0.25rem;
+}
+.books-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    margin-top: 2rem;
+}
+.book-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.2s ease-in-out;
+}
+.book-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+.book-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.book-info {
+    padding: 1rem;
+}
+.book-title {
+    font-weight: 500;
+}
+.book-author {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    margin-top: 0.25rem;
+}
